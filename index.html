@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dungeons &amp; Dragons Móvil</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Dungeons &amp; Dragons</h1>
+    <p class="subtitle">Compañero móvil de campaña</p>
+  </header>
+
+  <main class="container">
+    <section id="tab-dados" class="tab-panel active">
+      <div class="card">
+        <h2>Lanzador de Dados</h2>
+        <div class="dice-controls">
+          <label for="dice-count">Cantidad</label>
+          <input id="dice-count" type="number" min="1" max="20" value="1">
+          <label for="dice-mod">Modificador</label>
+          <input id="dice-mod" type="number" min="-20" max="20" value="0">
+        </div>
+        <div class="dice-grid">
+          <button class="die-btn" data-sides="4">d4</button>
+          <button class="die-btn" data-sides="6">d6</button>
+          <button class="die-btn" data-sides="8">d8</button>
+          <button class="die-btn" data-sides="10">d10</button>
+          <button class="die-btn" data-sides="12">d12</button>
+          <button class="die-btn" data-sides="20">d20</button>
+          <button class="die-btn" data-sides="100">d100</button>
+        </div>
+        <div id="roll-result" class="roll-result" aria-live="polite">
+          Toca un dado para tirar
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Historial</h3>
+          <button id="clear-history" class="btn-secondary">Limpiar</button>
+        </div>
+        <ul id="roll-history" class="history-list"></ul>
+      </div>
+    </section>
+
+    <section id="tab-personaje" class="tab-panel">
+      <div class="card">
+        <h2>Hoja de Personaje</h2>
+        <div class="field-row">
+          <label>Nombre <input id="char-name" type="text" placeholder="Ej. Eldrin"></label>
+          <label>Clase y Nivel <input id="char-class" type="text" placeholder="Ej. Mago Nv. 3"></label>
+        </div>
+        <div class="vitals-grid">
+          <label>PG Actual <input id="char-hp" type="number" value="20"></label>
+          <label>PG Máx <input id="char-hp-max" type="number" value="20"></label>
+          <label>CA <input id="char-ac" type="number" value="12"></label>
+          <label>Inic. <input id="char-init" type="number" value="2"></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Atributos</h3>
+        <div class="stats-grid" id="stats-grid"></div>
+      </div>
+    </section>
+
+    <section id="tab-notas" class="tab-panel">
+      <div class="card">
+        <h2>Notas de Campaña</h2>
+        <textarea id="campaign-notes" rows="10" placeholder="Apunta misiones, NPCs, botín y pistas..."></textarea>
+        <p class="hint">Se guarda automáticamente en este dispositivo.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-btn active" data-tab="tab-dados">Dados</button>
+    <button class="nav-btn" data-tab="tab-personaje">Personaje</button>
+    <button class="nav-btn" data-tab="tab-notas">Notas</button>
+  </nav>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
